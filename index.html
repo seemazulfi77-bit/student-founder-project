@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple prototype for creating a digital profile for a local business.">
+  <title>LocalLaunch — Business Profile Builder</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; color: #172033; background: #f4f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 16px; }
+    main { max-width: 980px; margin: auto; }
+    header { margin-bottom: 24px; }
+    h1 { margin-bottom: 8px; }
+    .muted { color: #65708a; }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    section { background: white; border: 1px solid #e1e6f0; border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px #1720330a; }
+    label { display: block; font-weight: 650; margin: 14px 0 6px; }
+    input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd3e1; border-radius: 9px; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    button { margin-top: 16px; border: 0; border-radius: 9px; padding: 11px 16px; background: #243b72; color: white; font: inherit; cursor: pointer; }
+    .preview { border: 1px solid #e1e6f0; border-radius: 14px; padding: 20px; }
+    .tag { display: inline-block; padding: 5px 9px; border-radius: 99px; background: #edf1fb; color: #243b72; font-size: 12px; }
+    .preview h2 { margin: 14px 0 4px; }
+    .contact { margin-top: 18px; overflow-wrap: anywhere; }
+    footer { margin-top: 22px; font-size: 13px; }
+    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">EARLY PROTOTYPE</span>
+    <h1>LocalLaunch</h1>
+    <p class="muted">A simple starting point for a local business's online presence.</p>
+  </header>
+  <div class="layout">
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">Build a sample profile</h2>
+      <form id="profile-form">
+        <label for="business">Business name</label>
+        <input id="business" maxlength="70" placeholder="e.g. Green Leaf Cafe" required>
+        <label for="category">Business type</label>
+        <input id="category" maxlength="60" placeholder="e.g. Cafe, repair shop, tutor">
+        <label for="description">Short description</label>
+        <textarea id="description" maxlength="280" placeholder="What does the business offer?"></textarea>
+        <label for="contact">Public contact (optional)</label>
+        <input id="contact" maxlength="100" placeholder="Email or business phone">
+        <button type="submit">Update preview</button>
+      </form>
+    </section>
+    <section aria-labelledby="preview-title">
+      <h2 id="preview-title">Profile preview</h2>
+      <article class="preview" aria-live="polite">
+        <span class="tag" id="preview-category">Local business</span>
+        <h2 id="preview-name">Your business name</h2>
+        <p id="preview-description" class="muted">A short introduction to the business will appear here.</p>
+        <p class="contact" id="preview-contact"></p>
+      </article>
+      <p class="muted">This preview stays in your browser. This prototype does not publish or store business information.</p>
+    </section>
+  </div>
+  <footer class="muted">Student project prototype · Do not enter private or sensitive information.</footer>
+</main>
+<script>
+  const form = document.querySelector('#profile-form');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = (id) => document.getElementById(id).value.trim();
+    document.getElementById('preview-name').textContent = value('business') || 'Your business name';
+    document.getElementById('preview-category').textContent = value('category') || 'Local business';
+    document.getElementById('preview-description').textContent = value('description') || 'A short introduction to the business will appear here.';
+    document.getElementById('preview-contact').textContent = value('contact') ? 'Contact: ' + value('contact') : '';
+  });
+</script>
+</body>
+</html>
